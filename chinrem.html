@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<body>
+	<label>a: <input type="number" id="a"></label>
+	<label>b: <input type="number" id="b"></label>
+	<label>c: <input type="number" id="c"></label>
+	<p>
+	n = <span id="n"></span><br>
+	n%(a*b) = <span id="n%(a*b)"></span><br>
+	n%a = <span id="n%a"></span><br>
+	n%b = <span id="n%b"></span><br>
+	gcd(a, b) = <span id="gcd(a, b)"></span>
+<script>
+	let i = document.getElementsByTagName("input"), j = i.length-1;
+	do {
+		i[j].addEventListener("input", function () {
+			let a = [BigInt(i[0].value), BigInt(i[1].value)], b = [,,,, gcd(a[0], a[1])];
+			if (gcd(a[0], a[1]) == 1) {
+				let A = BigInt(g(a[0], a[1], BigInt(i[2].value)));
+				b[0] = A, b[1] = A%(a[0]*a[1]), b[2] = A%a[0], b[3] = A%a[1];
+			} {
+				let i = document.getElementsByTagName("span"), j = i.length-1;
+				do {
+					i[j].textContent = b[j];
+				} while (j--);
+			}
+		});
+	} while (j--);
+
+	function gcd(a, b) {
+		while (a %= b)
+			a ^= b, b ^= a, a ^= b;
+		return b;
+	}
+
+	function g(a, b, c) {	/* gcd(a, b) == 1 */
+		let  A = a, B = 0n;
+
+		for (;;) {
+			if (c%(A%b) == 0n)
+				return A * (c/(A%b));
+			if (c%((b - B%b)%(A%b)) == 0n)
+				return ((B + ((b - B%b)/(A%b))*A)*(a - 1n) + a*((b - B%b)%(A%b)))*(c/((b - B%b)%(A%b)));
+
+			B += (b - B%b)/(A%b)*A;
+			A += (A%b)/(b - B%b)*B;
+		}
+	}
+</script>
+</body>
+</html>
